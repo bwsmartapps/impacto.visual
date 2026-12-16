@@ -1,0 +1,96 @@
+---
+import { duvidas } from '../data/site';
+---
+
+<section id="duvidas" class="section duvidas" aria-labelledby="duvidas-title">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="aisle"><span class="aisle-n">05</span> Dúvidas</p>
+      <h2 id="duvidas-title" class="section-title">{duvidas.titulo}</h2>
+    </div>
+    <div class="accordion">
+      {duvidas.itens.map((d) => (
+        <details class="reveal">
+          <summary>{d.pergunta}</summary>
+          <p>{d.resposta}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--s-10);
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--s-20);
+    }
+  }
+  .accordion {
+    border-block-start: 1px solid var(--hairline-light);
+  }
+  details {
+    border-block-end: 1px solid var(--hairline-light);
+  }
+  summary {
+    list-style: none;
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    padding-block: var(--s-5);
+    font-size: var(--step-1);
+    font-weight: 560;
+    line-height: 1.35;
+    cursor: pointer;
+    border-radius: var(--r-sm);
+    transition: color var(--t-fast) var(--ease);
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::before {
+      content: '';
+      flex: none;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      translate: 0 0.15em;
+      background-color: var(--lime-ink);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")
+        no-repeat center / contain;
+    }
+    details[open] > &::before {
+      rotate: 45deg;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      &::before {
+        transition: rotate 200ms var(--ease);
+      }
+    }
+    &:hover {
+      color: var(--text-2);
+    }
+  }
+  details p {
+    padding: 0 0 var(--s-6) calc(1.125rem + var(--s-3));
+    color: var(--text-2);
+    max-inline-size: 40rem;
+  }
+  details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  details:not([open])::details-content {
+    block-size: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      transition:
+        block-size 300ms var(--ease),
+        content-visibility 300ms,
+        display 300ms;
+      transition-behavior: allow-discrete;
+    }
+  }
+</style>

@@ -1,0 +1,192 @@
+---
+import Icon from './Icon.astro';
+import { chamadaContato, contato, linkWhatsApp } from '../data/site';
+---
+
+<section id="contato" class="section dark contato" aria-labelledby="contato-title">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="aisle"><span class="aisle-n">06</span> Contato</p>
+      <h2 id="contato-title" class="section-title">{chamadaContato.titulo}</h2>
+      <p class="lead">{chamadaContato.texto}</p>
+
+      <ul class="channels">
+        <li>
+          <a href={linkWhatsApp()} rel="noopener" target="_blank">
+            <Icon name="whatsapp" />
+            <span><span class="ch-label">WhatsApp</span>{contato.telefoneExibicao}</span>
+          </a>
+        </li>
+        <li>
+          <a href={`tel:+${contato.telefoneNumeros}`}>
+            <Icon name="phone" />
+            <span><span class="ch-label">Telefone</span>{contato.telefoneExibicao}</span>
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${contato.email}?subject=${encodeURIComponent('Proposta de merchandising')}`}>
+            <Icon name="mail" />
+            <span><span class="ch-label">E-mail</span>{contato.email}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <form
+      class="form reveal"
+      action={`https://wa.me/${contato.telefoneNumeros}`}
+      method="get"
+      target="_blank"
+      data-whatsapp={contato.telefoneNumeros}
+    >
+      <p class="form-title" id="form-title">Mensagem rápida</p>
+      <p class="form-hint">Abre no WhatsApp, pronta para enviar.</p>
+      <div class="field">
+        <label for="f-nome">Seu nome</label>
+        <input id="f-nome" name="nome" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="f-empresa">Empresa ou marca</label>
+        <input id="f-empresa" name="empresa" type="text" autocomplete="organization" required />
+      </div>
+      <div class="field">
+        <label for="f-msg">Lojas ou cidades que quer atender</label>
+        <textarea id="f-msg" name="text" rows="4" required></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">
+        <Icon name="whatsapp" />
+        Enviar pelo WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contato {
+    border-block-end: 1px solid var(--hairline-dark);
+  }
+  .grid {
+    display: grid;
+    gap: var(--s-16);
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+      gap: var(--s-20);
+      align-items: start;
+    }
+  }
+  .lead {
+    margin-block-start: var(--s-6);
+  }
+
+  .channels {
+    display: grid;
+    gap: var(--s-2);
+    margin-block-start: var(--s-10);
+    a {
+      display: flex;
+      align-items: center;
+      gap: var(--s-4);
+      padding: var(--s-3) 0;
+      text-decoration: none;
+      font-size: var(--step-1);
+      font-weight: 500;
+      overflow-wrap: anywhere;
+      transition: color var(--t-fast) var(--ease);
+      &:hover {
+        color: var(--lime);
+      }
+      > :global(svg) {
+        flex: none;
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        color: var(--on-dark-muted);
+      }
+    }
+  }
+  .ch-label {
+    display: block;
+    font-size: var(--step--1);
+    font-weight: 400;
+    color: var(--on-dark-muted);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--s-5);
+    padding: var(--s-6);
+    border-radius: var(--r-xl);
+    background: var(--dark-2);
+    border: 1px solid var(--hairline-dark);
+    @media (min-width: 40rem) {
+      padding: var(--s-8);
+    }
+    .btn {
+      justify-self: start;
+      margin-block-start: var(--s-1);
+    }
+  }
+  .form-title {
+    font-size: var(--step-2);
+    font-weight: 560;
+    font-stretch: 85%;
+    line-height: 1.15;
+  }
+  .form-hint {
+    margin-block-start: calc(-1 * var(--s-3));
+    font-size: var(--step--1);
+    color: var(--on-dark-muted);
+  }
+  .field {
+    display: grid;
+    gap: var(--s-2);
+  }
+  label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--on-dark-2);
+  }
+  input,
+  textarea {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid rgb(242 242 236 / 0.18);
+    border-radius: var(--r-md);
+    background: var(--dark-1);
+    color: var(--on-dark);
+    font: inherit;
+    transition: border-color var(--t-fast) var(--ease);
+    &:hover {
+      border-color: rgb(242 242 236 / 0.32);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 1px;
+      border-color: transparent;
+    }
+    &:user-invalid {
+      border-color: #ff8a80;
+    }
+  }
+  textarea {
+    resize: vertical;
+    field-sizing: content;
+    min-block-size: 6.5rem;
+  }
+</style>
+
+<script>
+  // Junta os campos numa mensagem só e abre o WhatsApp.
+  const form = document.querySelector<HTMLFormElement>('form[data-whatsapp]');
+  form?.addEventListener('submit', (event) => {
+    if (!form.checkValidity()) return;
+    event.preventDefault();
+    const data = new FormData(form);
+    const texto = [
+      `Olá, Impacto Visual. Sou ${data.get('nome')}, da ${data.get('empresa')}.`,
+      `Quero uma proposta de merchandising para: ${data.get('text')}`,
+    ].join('\n');
+    const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(texto)}`;
+    window.open(url, '_blank', 'noopener');
+  });
+</script>

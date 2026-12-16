@@ -1,0 +1,263 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { empresa, linkWhatsApp } from '../data/site';
+import { url } from '../lib/url';
+
+const links = [
+  { href: '#servicos', label: 'Serviços' },
+  { href: '#trabalhos', label: 'Trabalhos' },
+  { href: '#como-funciona', label: 'Como funciona' },
+  { href: '#duvidas', label: 'Dúvidas' },
+  { href: '#contato', label: 'Contato' },
+];
+---
+
+<header class="site-header dark">
+  <div class="header-inner wrap">
+    <a class="brand" href={url()} aria-label={`${empresa.nome}, página inicial`}>
+      <Logo class="brand-mark" />
+      <span class="brand-name">{empresa.nome}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Principal">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">
+        <Icon name="menu" />
+        <span>Menu</span>
+      </button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {links.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))}
+        <li class="menu-cta">
+          <a class="btn btn-primary btn-sm" href={linkWhatsApp()} rel="noopener" target="_blank">
+            <Icon name="whatsapp" />
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    background: var(--dark-1);
+    border-block-end: 1px solid var(--hairline-dark);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-6);
+    min-block-size: 4rem;
+  }
+  .header-inner > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+    text-decoration: none;
+    --logo-bg: var(--lime);
+    --logo-fg: var(--ink);
+  }
+  .brand :global(.brand-mark) {
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+  .brand-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    font-stretch: 85%;
+    letter-spacing: -0.01em;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-block-size: 2.75rem;
+    padding: var(--s-2) var(--s-4);
+    border: 1px solid rgb(242 242 236 / 0.22);
+    border-radius: var(--r-md);
+    background: transparent;
+    color: var(--on-dark);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    anchor-name: --menu-button;
+    transition: background-color var(--t-fast) var(--ease);
+    &:hover {
+      background: var(--dark-2);
+    }
+    :global(svg) {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+    }
+  }
+
+  /* Menu recolhido: popover nativo */
+  .site-menu {
+    position: fixed;
+    inset: auto;
+    inset-block-start: 4.5rem;
+    inset-block-start: anchor(--menu-button bottom);
+    inset-inline-end: var(--gutter);
+    inline-size: min(80dvw, 20rem);
+    max-block-size: calc(100dvh - 6rem);
+    margin: var(--s-2) 0 0;
+    padding: var(--s-2);
+    overflow: auto;
+    border: 1px solid var(--hairline-dark);
+    border-radius: var(--r-lg);
+    background: var(--dark-2);
+    color: var(--on-dark);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.4);
+
+    a:not(.btn) {
+      display: block;
+      padding: var(--s-3) var(--s-4);
+      border-radius: var(--r-md);
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color var(--t-fast) var(--ease);
+      &:hover {
+        background: var(--dark-3);
+      }
+    }
+    .menu-cta {
+      padding: var(--s-2);
+      .btn {
+        inline-size: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity 180ms var(--ease),
+        translate 180ms var(--ease),
+        display 180ms,
+        overlay 180ms;
+      transition-behavior: allow-discrete;
+      &:popover-open {
+        @starting-style {
+          opacity: 0;
+          translate: 0 -6px;
+        }
+      }
+      &:not(:popover-open) {
+        opacity: 0;
+        translate: 0 -6px;
+      }
+    }
+  }
+  .site-menu:is(:popover-open, .\:popover-open) {
+    display: block;
+  }
+
+  .btn-sm {
+    min-block-size: 2.5rem;
+    padding: var(--s-2) var(--s-4);
+  }
+
+  /* Menu em linha quando cabe */
+  .site-header:global(.is-wide) {
+    .menu-button {
+      display: none;
+    }
+    .site-menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: var(--s-1);
+      inline-size: auto;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      opacity: 1;
+      translate: none;
+      a:not(.btn) {
+        padding: var(--s-2) var(--s-3);
+        color: var(--on-dark-2);
+        transition: color var(--t-fast) var(--ease);
+        &:hover {
+          background: transparent;
+          color: var(--on-dark);
+        }
+      }
+      .menu-cta {
+        padding: 0 0 0 var(--s-3);
+      }
+    }
+    .site-menu::backdrop {
+      display: none;
+    }
+  }
+  .site-header:global(.is-measuring) * {
+    transition: none !important;
+  }
+
+  @media (forced-colors: active) {
+    .site-menu {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>
+
+<script>
+  // Mostra os links em linha só quando cabem; senão, usa o botão "Menu".
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const inner = header?.querySelector<HTMLElement>('.header-inner');
+  const menu = header?.querySelector<HTMLElement>('#site-menu');
+
+  if (header && inner && menu) {
+    let lastWidth = 0;
+
+    const update = () => {
+      const width = header.clientWidth;
+      const isWide = header.classList.contains('is-wide');
+      if (!isWide && width <= lastWidth) {
+        lastWidth = width;
+        return;
+      }
+      lastWidth = width;
+      const wasOpen = menu.matches(':popover-open');
+
+      header.classList.add('is-measuring', 'is-wide');
+      if (wasOpen) menu.hidePopover();
+      menu.removeAttribute('popover');
+      const fits = inner.scrollWidth <= inner.clientWidth;
+      if (!fits) {
+        header.classList.remove('is-wide');
+        menu.setAttribute('popover', 'auto');
+        if (wasOpen) menu.showPopover();
+      }
+      requestAnimationFrame(() => header.classList.remove('is-measuring'));
+    };
+
+    const ro = new ResizeObserver(update);
+    ro.observe(header);
+    ro.observe(menu);
+
+    // Fecha o menu ao escolher um link
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a') && menu.hasAttribute('popover') && menu.matches(':popover-open')) {
+        menu.hidePopover();
+      }
+    });
+  }
+</script>

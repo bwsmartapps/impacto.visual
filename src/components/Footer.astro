@@ -1,0 +1,72 @@
+---
+import Logo from './Logo.astro';
+import { empresa, contato } from '../data/site';
+const ano = new Date().getFullYear();
+---
+
+<footer class="footer dark">
+  <div class="wrap inner">
+    <div class="brand">
+      <Logo class="mark" />
+      <div>
+        <p class="name">{empresa.nome}</p>
+        <p class="tag">{empresa.descricaoCurta}</p>
+      </div>
+    </div>
+    <p class="meta">
+      <a href={`tel:+${contato.telefoneNumeros}`}>{contato.telefoneExibicao}</a>
+      <span aria-hidden="true">·</span>
+      <a href={`mailto:${contato.email}`}>{contato.email}</a>
+    </p>
+    <p class="copy">© {ano} {empresa.nome}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--s-10);
+    background: var(--dark-0);
+  }
+  .inner {
+    display: grid;
+    gap: var(--s-6);
+    align-items: center;
+    @media (min-width: 56rem) {
+      grid-template-columns: 1fr auto auto;
+      gap: var(--s-10);
+    }
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    --logo-bg: var(--lime);
+    --logo-fg: var(--ink);
+    :global(.mark) {
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+    }
+  }
+  .name {
+    font-weight: 600;
+    font-stretch: 85%;
+  }
+  .tag,
+  .copy,
+  .meta {
+    font-size: var(--step--1);
+    color: var(--on-dark-muted);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    a {
+      color: var(--on-dark-2);
+      text-decoration: none;
+      &:hover {
+        color: var(--lime);
+      }
+    }
+  }
+</style>

@@ -1,0 +1,237 @@
+---
+import { Picture } from 'astro:assets';
+import { comoFunciona, relatorioExemplo } from '../data/site';
+import gondolaAntes from '../assets/imagens/gondola-antes.png';
+import gondolaDepois from '../assets/imagens/gondola-depois.png';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="como-funciona" class="section dark como" aria-labelledby="como-title">
+  <div class="wrap grid">
+    <div>
+      <div class="reveal">
+        <p class="aisle"><span class="aisle-n">03</span> Como funciona</p>
+        <h2 id="como-title" class="section-title">{comoFunciona.titulo}</h2>
+      </div>
+
+      <ol class="steps">
+        {comoFunciona.etapas.map((e, i) => (
+          <li class="step reveal">
+            <span class="step-n" aria-hidden="true">{pad(i + 1)}</span>
+            <h3>{e.nome}</h3>
+            <p>{e.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <figure class="report-wrap reveal">
+      <div class="report">
+        <div class="report-head">
+          <div>
+            <p class="report-title">Relatório de visita</p>
+            <p class="report-meta">{relatorioExemplo.loja}</p>
+          </div>
+          <p class="report-status">
+            <span class="dot" aria-hidden="true"></span>
+            Concluída
+          </p>
+        </div>
+        <p class="report-date">{relatorioExemplo.data}</p>
+
+        <div class="photos">
+          <div class="photo">
+            <Picture
+              src={gondolaAntes}
+              formats={['avif', 'webp']}
+              widths={[240, 400]}
+              sizes="(min-width: 64rem) 12rem, 45vw"
+              alt="Foto de antes: gôndola desorganizada"
+              loading="lazy"
+            />
+            <span>Antes</span>
+          </div>
+          <div class="photo">
+            <Picture
+              src={gondolaDepois}
+              formats={['avif', 'webp']}
+              widths={[240, 400]}
+              sizes="(min-width: 64rem) 12rem, 45vw"
+              alt="Foto de depois: gôndola organizada"
+              loading="lazy"
+            />
+            <span class="after">Depois</span>
+          </div>
+        </div>
+
+        <dl class="rows">
+          {relatorioExemplo.linhas.map((l) => (
+            <div class="row">
+              <dt>{l.rotulo}</dt>
+              <dd>{l.valor}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <figcaption>Exemplo ilustrativo de registro enviado à marca</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--s-16);
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+      gap: var(--s-20);
+      align-items: center;
+    }
+  }
+
+  .steps {
+    display: grid;
+    gap: 0;
+    margin-block-start: var(--s-12);
+    counter-reset: step;
+    @media (min-width: 40rem) {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--s-10);
+    }
+  }
+  .step {
+    padding-block: var(--s-6);
+    border-block-start: 1px solid var(--hairline-dark);
+  }
+  .step-n {
+    display: block;
+    margin-block-end: var(--s-3);
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--lime);
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-size: var(--step-2);
+    line-height: 1.15;
+  }
+  .step p {
+    margin-block-start: var(--s-2);
+    color: var(--on-dark-2);
+  }
+
+  /* Relatório: o "momento" da seção */
+  .report-wrap {
+    justify-self: center;
+    inline-size: min(100%, 26rem);
+  }
+  .report {
+    padding: var(--s-5);
+    border-radius: var(--r-xl);
+    background: var(--card);
+    color: var(--text);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.6) inset,
+      0 24px 60px rgb(0 0 0 / 0.45);
+    rotate: -1.5deg;
+  }
+  .report-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: var(--s-4);
+  }
+  .report-title {
+    font-weight: 600;
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .report-meta,
+  .report-date {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .report-date {
+    margin-block-start: var(--s-1);
+  }
+  .report-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-1) var(--s-3);
+    border-radius: var(--r-sm);
+    background: var(--paper);
+    font-size: var(--step--1);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: #3f8f3a;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-2);
+    margin-block-start: var(--s-4);
+  }
+  .photo {
+    position: relative;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    aspect-ratio: 5 / 4;
+    background: var(--dark-2);
+    :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+    span {
+      position: absolute;
+      inset-block-end: var(--s-2);
+      inset-inline-start: var(--s-2);
+      padding: 0 var(--s-2);
+      border-radius: 4px;
+      background: rgb(20 20 20 / 0.8);
+      color: var(--on-dark);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.5rem;
+    }
+    .after {
+      background: var(--lime);
+      color: var(--ink);
+    }
+  }
+
+  .rows {
+    margin-block-start: var(--s-4);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: var(--s-3);
+    border-block-start: 1px solid var(--hairline-light);
+    font-size: 0.9375rem;
+  }
+  dt {
+    color: var(--text-2);
+  }
+  dd {
+    font-weight: 560;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  figcaption {
+    margin-block-start: var(--s-6);
+    font-size: var(--step--1);
+    color: var(--on-dark-muted);
+    text-align: center;
+  }
+</style>

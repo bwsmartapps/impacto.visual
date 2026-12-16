@@ -1,0 +1,81 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { empresa, contato } from '../data/site';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${empresa.nome} · Merchandising em supermercados de ${empresa.regiao}`,
+  description = empresa.descricaoSeo,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(url('og.jpg'), Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: empresa.nome,
+  description,
+  url: new URL(url(), Astro.site).toString(),
+  logo: new URL(url('favicon.svg'), Astro.site).toString(),
+  image: ogImage.toString(),
+  telephone: `+${contato.telefoneNumeros}`,
+  email: contato.email,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: empresa.cidade,
+    addressRegion: empresa.estado,
+    addressCountry: 'BR',
+  },
+  areaServed: { '@type': 'City', name: empresa.cidade },
+  knowsAbout: [
+    'Merchandising',
+    'Trade marketing',
+    'Promotor de vendas',
+    'Reposição de mercadorias',
+    'Organização de gôndolas',
+    'Pontos extras',
+    'Materiais de PDV',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#1c1c1c" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={empresa.nome} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gôndola de supermercado organizada, com a marca Impacto Visual" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--font-archivo" preload />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <slot />
+  </body>
+</html>

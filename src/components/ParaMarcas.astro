@@ -1,0 +1,119 @@
+---
+import { Picture } from 'astro:assets';
+import { paraMarcas, dono } from '../data/site';
+import fotoDono from '../assets/imagens/dono.jpg';
+---
+
+<section id="para-marcas" class="section marcas" aria-labelledby="marcas-title">
+  <div class="wrap grid">
+    <figure class="owner">
+      <div class="frame reveal-img">
+        <Picture
+          src={fotoDono}
+          formats={['avif', 'webp']}
+          widths={[360, 560, 800]}
+          sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 20rem, 92vw"
+          alt={dono.descricaoFoto}
+          loading="lazy"
+        />
+      </div>
+      <figcaption>
+        {dono.nome && <span class="owner-name">{dono.nome}</span>}
+        <span class="owner-role">{dono.cargo}</span>
+      </figcaption>
+    </figure>
+
+    <div class="copy">
+      <div class="reveal">
+        <p class="aisle"><span class="aisle-n">04</span> Para marcas</p>
+        <h2 id="marcas-title" class="section-title">{paraMarcas.titulo}</h2>
+        <p class="lead">{paraMarcas.texto}</p>
+      </div>
+      <dl class="points">
+        {paraMarcas.pontos.map((p) => (
+          <div class="point reveal">
+            <dt>{p.nome}</dt>
+            <dd>{p.texto}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .marcas {
+    background: var(--paper-2);
+  }
+  .grid {
+    display: grid;
+    gap: var(--s-12);
+    @media (min-width: 48rem) {
+      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+      gap: var(--s-12);
+      align-items: center;
+    }
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+      gap: var(--s-20);
+    }
+  }
+
+  .owner {
+    max-inline-size: 24rem;
+  }
+  .frame {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--dark-2);
+    :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+  figcaption {
+    display: grid;
+    gap: var(--s-1);
+    margin-block-start: var(--s-3);
+  }
+  .owner-name {
+    font-weight: 560;
+  }
+  .owner-role {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .lead {
+    margin-block-start: var(--s-5);
+  }
+  .points {
+    margin-block-start: var(--s-10);
+  }
+  .point {
+    display: grid;
+    gap: var(--s-1);
+    padding-block: var(--s-4);
+    border-block-start: 1px solid var(--hairline-light);
+    @media (min-width: 40rem) {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: var(--s-6);
+      align-items: baseline;
+    }
+  }
+  .point:last-child {
+    border-block-end: 1px solid var(--hairline-light);
+  }
+  dt {
+    font-size: var(--step-1);
+    font-weight: 560;
+    font-stretch: 85%;
+    line-height: 1.3;
+  }
+  dd {
+    margin: 0;
+    color: var(--text-2);
+  }
+</style>

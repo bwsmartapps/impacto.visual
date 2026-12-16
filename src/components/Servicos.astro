@@ -1,0 +1,76 @@
+---
+import { servicos } from '../data/site';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="servicos" class="section servicos" aria-labelledby="servicos-title">
+  <div class="wrap grid">
+    <div class="head reveal">
+      <p class="aisle"><span class="aisle-n">01</span> Serviços</p>
+      <h2 id="servicos-title" class="section-title">{servicos.titulo}</h2>
+    </div>
+
+    <ol class="list">
+      {servicos.itens.map((s, i) => (
+        <li class="item reveal">
+          <span class="num" aria-hidden="true">{pad(i + 1)}</span>
+          <h3>{s.nome}</h3>
+          <p>{s.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--s-10);
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: var(--s-20);
+      align-items: start;
+    }
+  }
+  .head {
+    @media (min-width: 64rem) {
+      position: sticky;
+      inset-block-start: 6rem;
+    }
+  }
+
+  .list {
+    border-block-start: 1px solid var(--hairline-light);
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: var(--s-4);
+    row-gap: var(--s-1);
+    padding-block: var(--s-5);
+    border-block-end: 1px solid var(--hairline-light);
+    @media (min-width: 40rem) {
+      grid-template-columns: 3rem minmax(0, 15rem) minmax(0, 1fr);
+      align-items: baseline;
+      padding-block: var(--s-6);
+    }
+  }
+  .num {
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--lime-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-size: var(--step-2);
+    line-height: 1.15;
+  }
+  .item p {
+    grid-column: 2;
+    color: var(--text-2);
+    @media (min-width: 40rem) {
+      grid-column: 3;
+    }
+  }
+</style>

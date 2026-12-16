@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Página não encontrada · Impacto Visual">
+  <Header />
+  <main id="conteudo" class="section">
+    <div class="wrap">
+      <p class="aisle"><span class="aisle-n">404</span> Página não encontrada</p>
+      <h1 class="section-title">Esse corredor não existe</h1>
+      <p class="lead" style="margin-block: 1.5rem 2rem">O endereço pode ter mudado. Volte para a página inicial.</p>
+      <a class="btn btn-primary" href={url()}>Ir para o início</a>
+    </div>
+  </main>
+  <Footer />
+</Base>
