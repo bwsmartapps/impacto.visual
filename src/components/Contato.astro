@@ -3,14 +3,14 @@ import Icon from './Icon.astro';
 import { chamadaContato, contato, linkWhatsApp } from '../data/site';
 ---
 
-<section id="contato" class="section dark contato" aria-labelledby="contato-title">
+<section id="contato" class="section contato" aria-labelledby="contato-title">
   <div class="wrap grid">
     <div class="reveal">
-      <p class="aisle"><span class="aisle-n">06</span> Contato</p>
+      <p class="aisle glass-light"><span class="aisle-n">06</span> Contato</p>
       <h2 id="contato-title" class="section-title">{chamadaContato.titulo}</h2>
       <p class="lead">{chamadaContato.texto}</p>
 
-      <ul class="channels">
+      <ul class="channels glass panel">
         <li>
           <a href={linkWhatsApp()} rel="noopener" target="_blank">
             <Icon name="whatsapp" />
@@ -33,7 +33,7 @@ import { chamadaContato, contato, linkWhatsApp } from '../data/site';
     </div>
 
     <form
-      class="form reveal"
+      class="form glass reveal"
       action={`https://wa.me/${contato.telefoneNumeros}`}
       method="get"
       target="_blank"
@@ -62,15 +62,12 @@ import { chamadaContato, contato, linkWhatsApp } from '../data/site';
 </section>
 
 <style>
-  .contato {
-    border-block-end: 1px solid var(--hairline-dark);
-  }
   .grid {
     display: grid;
-    gap: var(--s-16);
+    gap: var(--s-12);
     @media (min-width: 64rem) {
       grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
-      gap: var(--s-20);
+      gap: var(--s-16);
       align-items: start;
     }
   }
@@ -80,26 +77,35 @@ import { chamadaContato, contato, linkWhatsApp } from '../data/site';
 
   .channels {
     display: grid;
-    gap: var(--s-2);
     margin-block-start: var(--s-10);
+    padding: var(--s-2);
+    border-radius: var(--r-xl);
+    max-inline-size: 30rem;
+    li + li {
+      border-block-start: 1px solid var(--hairline);
+    }
     a {
       display: flex;
       align-items: center;
       gap: var(--s-4);
-      padding: var(--s-3) 0;
+      padding: var(--s-3) var(--s-4);
+      border-radius: calc(var(--r-xl) - var(--s-2));
       text-decoration: none;
-      font-size: var(--step-1);
+      font-size: clamp(1rem, 0.85rem + 0.6vw, 1.1875rem);
       font-weight: 500;
       overflow-wrap: anywhere;
-      transition: color var(--t-fast) var(--ease);
+      transition:
+        color var(--t-fast) var(--ease),
+        background-color var(--t-fast) var(--ease);
       &:hover {
         color: var(--lime);
+        background: rgb(255 255 255 / 0.06);
       }
       > :global(svg) {
         flex: none;
         inline-size: 1.25rem;
         block-size: 1.25rem;
-        color: var(--on-dark-muted);
+        color: var(--lime);
       }
     }
   }
@@ -107,7 +113,7 @@ import { chamadaContato, contato, linkWhatsApp } from '../data/site';
     display: block;
     font-size: var(--step--1);
     font-weight: 400;
-    color: var(--on-dark-muted);
+    color: var(--muted);
   }
 
   .form {
@@ -115,8 +121,6 @@ import { chamadaContato, contato, linkWhatsApp } from '../data/site';
     gap: var(--s-5);
     padding: var(--s-6);
     border-radius: var(--r-xl);
-    background: var(--dark-2);
-    border: 1px solid var(--hairline-dark);
     @media (min-width: 40rem) {
       padding: var(--s-8);
     }
@@ -134,7 +138,7 @@ import { chamadaContato, contato, linkWhatsApp } from '../data/site';
   .form-hint {
     margin-block-start: calc(-1 * var(--s-3));
     font-size: var(--step--1);
-    color: var(--on-dark-muted);
+    color: var(--muted);
   }
   .field {
     display: grid;
@@ -143,21 +147,23 @@ import { chamadaContato, contato, linkWhatsApp } from '../data/site';
   label {
     font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--on-dark-2);
+    color: var(--text-2);
   }
+  /* Campos como vidro escavado: mais escuros, com sombra interna */
   input,
   textarea {
     inline-size: 100%;
-    min-block-size: 2.75rem;
+    min-block-size: 3rem;
     padding: var(--s-3) var(--s-4);
-    border: 1px solid rgb(242 242 236 / 0.18);
+    border: 1px solid rgb(255 255 255 / 0.14);
     border-radius: var(--r-md);
-    background: var(--dark-1);
-    color: var(--on-dark);
+    background: rgb(0 0 0 / 0.28);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
+    color: var(--text);
     font: inherit;
     transition: border-color var(--t-fast) var(--ease);
     &:hover {
-      border-color: rgb(242 242 236 / 0.32);
+      border-color: rgb(255 255 255 / 0.28);
     }
     &:focus-visible {
       outline: 2px solid var(--lime);
@@ -172,6 +178,12 @@ import { chamadaContato, contato, linkWhatsApp } from '../data/site';
     resize: vertical;
     field-sizing: content;
     min-block-size: 6.5rem;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    input,
+    textarea {
+      background: var(--bg);
+    }
   }
 </style>
 

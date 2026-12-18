@@ -4,7 +4,7 @@ Site de uma página da Impacto Visual, empresa de merchandising e execução no 
 
 **Stack:** [Astro](https://astro.build) 7, porque gera HTML estático puro, com quase nenhum JavaScript e otimização automática de imagens, e publica sem configuração na Vercel ou na Netlify.
 
-Resultado no Lighthouse (build local, celular e desktop): Performance 100, Acessibilidade 100, Boas práticas 100, SEO 100.
+Resultado no Lighthouse (build local, celular e desktop, versão Liquid Glass): Performance 100, Acessibilidade 100, Boas práticas 100, SEO 100.
 
 ---
 
@@ -87,6 +87,8 @@ Nesta versão não havia uma ferramenta de geração de imagens por IA conectada
 
 - `src/components/`: uma seção por arquivo (Hero, Servicos, Galeria, ComoFunciona, ParaMarcas, Duvidas, Contato, Header, Footer).
 - `src/styles/global.css`: cores, tipografia, espaçamentos e animações. As cores da marca são `--lime` (#B5FF00) e `--ink` (#1C1C1C).
+- Visual **Liquid Glass**: a barra do topo, os painéis, as cápsulas de legenda e o formulário são de vidro (`.glass`, `.glass-strong`, `.glass-light` no `global.css`), feitos com `backdrop-filter`. Atrás de tudo fica a foto `gondola-depois.png` em miniatura, ampliada e desfocada; ao trocar essa foto pela real, o fundo muda junto. Quem ativa "reduzir transparência" ou "aumentar contraste" no aparelho recebe superfícies sólidas.
+- O design anterior (seções claras e grafite, sem vidro) está guardado na branch `backup/design-original`.
 - Fonte: Archivo (variável, com eixo de largura), hospedada no próprio site pela API de fontes do Astro, com fonte reserva ajustada para não deslocar o layout.
 - Animações de entrada usam animações guiadas pela rolagem (`animation-timeline: view()`), só em CSS, ativadas apenas quando o navegador suporta e quando a pessoa não pediu movimento reduzido. Sem suporte, o conteúdo aparece parado.
 - Menu: um único `<nav>` que vira popover nativo quando os links não cabem (sem ponto de quebra fixo).
