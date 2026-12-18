@@ -7,9 +7,9 @@ import { url } from '../lib/url';
 
 <Base title="Página não encontrada · Impacto Visual">
   <Header />
-  <main id="conteudo" class="section">
+  <main id="conteudo" class="section nao-encontrada">
     <div class="wrap">
-      <p class="aisle"><span class="aisle-n">404</span> Página não encontrada</p>
+      <p class="aisle glass-light"><span class="aisle-n">404</span> Página não encontrada</p>
       <h1 class="section-title">Esse corredor não existe</h1>
       <p class="lead" style="margin-block: 1.5rem 2rem">O endereço pode ter mudado. Volte para a página inicial.</p>
       <a class="btn btn-primary" href={url()}>Ir para o início</a>
@@ -17,3 +17,11 @@ import { url } from '../lib/url';
   </main>
   <Footer />
 </Base>
+
+<style>
+  /* Espaço para a barra flutuante no topo */
+  .nao-encontrada {
+    padding-block-start: calc(4.5rem + var(--section-y));
+    min-block-size: 70svh;
+  }
+</style>

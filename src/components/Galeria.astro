@@ -19,7 +19,7 @@ const fotos = galeria.fotos
 <section id="trabalhos" class="section galeria" aria-labelledby="galeria-title">
   <div class="wrap">
     <div class="head reveal">
-      <p class="aisle"><span class="aisle-n">02</span> Trabalhos</p>
+      <p class="aisle glass-light"><span class="aisle-n">02</span> Trabalhos</p>
       <h2 id="galeria-title" class="section-title">{galeria.titulo}</h2>
     </div>
 
@@ -37,7 +37,7 @@ const fotos = galeria.fotos
                 loading="lazy"
               />
             </div>
-            <figcaption>{f.legenda}</figcaption>
+            <figcaption class="glass-strong">{f.legenda}</figcaption>
           </figure>
         </li>
       ))}
@@ -55,13 +55,13 @@ const fotos = galeria.fotos
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-5) var(--s-3);
+    gap: var(--s-3);
     @media (min-width: 40rem) {
-      gap: var(--s-6) var(--s-4);
+      gap: var(--s-4);
     }
     @media (min-width: 64rem) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--s-8) var(--s-6);
+      gap: var(--s-5);
     }
   }
   .wide {
@@ -72,15 +72,20 @@ const fotos = galeria.fotos
       }
     }
   }
+  /* A legenda é uma cápsula de vidro flutuando sobre a foto */
   figure {
+    position: relative;
     display: grid;
-    gap: var(--s-3);
+    block-size: 100%;
   }
   .frame {
     aspect-ratio: 5 / 4;
     border-radius: var(--r-lg);
     overflow: hidden;
-    background: var(--dark-2);
+    background: var(--solid-2);
+    box-shadow:
+      0 0 0 1px var(--hairline),
+      var(--glass-shadow);
     :global(img) {
       inline-size: 100%;
       block-size: 100%;
@@ -92,10 +97,6 @@ const fotos = galeria.fotos
     .shot:not(.wide) .frame {
       aspect-ratio: auto;
       block-size: 100%;
-    }
-    .shot:not(.wide) figure {
-      block-size: 100%;
-      grid-template-rows: minmax(0, 1fr) auto;
     }
   }
   /* No celular: uma foto larga e depois duas lado a lado */
@@ -111,7 +112,19 @@ const fotos = galeria.fotos
     }
   }
   figcaption {
+    position: absolute;
+    inset-block-end: var(--s-3);
+    inset-inline-start: var(--s-3);
+    max-inline-size: calc(100% - 2 * var(--s-3));
+    padding: var(--s-1) var(--s-3);
+    border-radius: var(--r-pill);
     font-size: var(--step--1);
-    color: var(--muted);
+    font-weight: 500;
+    color: var(--text);
+    @media (min-width: 40rem) {
+      inset-block-end: var(--s-4);
+      inset-inline-start: var(--s-4);
+      padding: var(--s-2) var(--s-4);
+    }
   }
 </style>

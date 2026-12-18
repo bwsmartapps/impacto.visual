@@ -5,12 +5,12 @@ import { duvidas } from '../data/site';
 <section id="duvidas" class="section duvidas" aria-labelledby="duvidas-title">
   <div class="wrap grid">
     <div class="reveal">
-      <p class="aisle"><span class="aisle-n">05</span> Dúvidas</p>
+      <p class="aisle glass-light"><span class="aisle-n">05</span> Dúvidas</p>
       <h2 id="duvidas-title" class="section-title">{duvidas.titulo}</h2>
     </div>
     <div class="accordion">
       {duvidas.itens.map((d) => (
-        <details class="reveal">
+        <details class="glass reveal">
           <summary>{d.pergunta}</summary>
           <p>{d.resposta}</p>
         </details>
@@ -25,26 +25,29 @@ import { duvidas } from '../data/site';
     gap: var(--s-10);
     @media (min-width: 64rem) {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-      gap: var(--s-20);
+      gap: var(--s-16);
     }
   }
+  /* Cada pergunta é uma placa de vidro que se expande */
   .accordion {
-    border-block-start: 1px solid var(--hairline-light);
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
   }
   details {
-    border-block-end: 1px solid var(--hairline-light);
+    border-radius: var(--r-lg);
   }
   summary {
     list-style: none;
     display: flex;
     align-items: baseline;
     gap: var(--s-3);
-    padding-block: var(--s-5);
+    padding: var(--s-5) var(--s-6);
     font-size: var(--step-1);
     font-weight: 560;
     line-height: 1.35;
     cursor: pointer;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-lg);
     transition: color var(--t-fast) var(--ease);
     &::-webkit-details-marker {
       display: none;
@@ -55,7 +58,7 @@ import { duvidas } from '../data/site';
       inline-size: 1.125rem;
       block-size: 1.125rem;
       translate: 0 0.15em;
-      background-color: var(--lime-ink);
+      background-color: var(--lime);
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")
         no-repeat center / contain;
     }
@@ -64,7 +67,7 @@ import { duvidas } from '../data/site';
     }
     @media (prefers-reduced-motion: no-preference) {
       &::before {
-        transition: rotate 200ms var(--ease);
+        transition: rotate 260ms var(--ease-spring);
       }
     }
     &:hover {
@@ -72,9 +75,9 @@ import { duvidas } from '../data/site';
     }
   }
   details p {
-    padding: 0 0 var(--s-6) calc(1.125rem + var(--s-3));
+    padding: 0 var(--s-6) var(--s-6) calc(var(--s-6) + 1.125rem + var(--s-3));
     color: var(--text-2);
-    max-inline-size: 40rem;
+    max-inline-size: 42rem;
   }
   details::details-content {
     interpolate-size: allow-keywords;
@@ -91,6 +94,11 @@ import { duvidas } from '../data/site';
         content-visibility 300ms,
         display 300ms;
       transition-behavior: allow-discrete;
+    }
+  }
+  @media (forced-colors: active) {
+    summary::before {
+      background-color: CanvasText;
     }
   }
 </style>

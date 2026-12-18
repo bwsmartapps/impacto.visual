@@ -1,8 +1,9 @@
 ---
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import '../styles/global.css';
 import { empresa, contato } from '../data/site';
 import { url } from '../lib/url';
+import fotoFundo from '../assets/imagens/gondola-depois.png';
 
 interface Props {
   title?: string;
@@ -13,6 +14,10 @@ const {
   title = `${empresa.nome} · Merchandising em supermercados de ${empresa.regiao}`,
   description = empresa.descricaoSeo,
 } = Astro.props;
+
+// Fundo da página: a foto da gôndola em miniatura (cerca de 1 KB).
+// O CSS a amplia e desfoca; o vidro desliza por cima dela.
+const fundo = await getImage({ src: fotoFundo, width: 48, format: 'webp', quality: 50 });
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(url('og.jpg'), Astro.site);
@@ -74,7 +79,7 @@ const jsonLd = {
     <Font cssVariable="--font-archivo" preload />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body>
+  <body style={`--ambient: url("${fundo.src}")`}>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <slot />
   </body>

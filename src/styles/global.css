@@ -1,33 +1,39 @@
 /* ------------------------------------------------------------
-   Tokens de design · Impacto Visual
+   Tokens de design · Impacto Visual · Liquid Glass
    Cores da marca: #B5FF00 (verde-limão) e #1C1C1C (grafite)
+   O vidro fica na camada de controles e cartões, que flutua
+   sobre o conteúdo e sobre o fundo (a própria gôndola, desfocada).
    ------------------------------------------------------------ */
 :root {
   /* Marca */
   --lime: #b5ff00;
-  --lime-press: #a3e600;
-  --lime-ink: #3f5a00; /* verde escuro para texto sobre fundo claro (contraste AA) */
+  --lime-press: #c6ff3d;
   --ink: #1c1c1c;
 
-  /* Neutros escuros (seções grafite) */
-  --dark-0: #141414;
-  --dark-1: #1c1c1c;
-  --dark-2: #242424;
-  --dark-3: #2e2e2e;
-  --on-dark: #f2f2ec;
-  --on-dark-2: #b9b9b2;
-  --on-dark-muted: #8f8f88;
+  /* Fundo e texto (tema escuro único) */
+  --bg: #111111;
+  --text: #f2f2ec;
+  --text-2: #c9c9c1;
+  --muted: #a2a29a;
 
-  /* Neutros claros (seções papel) */
+  /* Superfícies sólidas (fallback e cartões claros) */
+  --solid-1: #1f1f1f;
+  --solid-2: #2a2a2a;
   --paper: #f3f3ee;
-  --paper-2: #eaeae3;
-  --card: #ffffff;
-  --text: #1c1c1c;
-  --text-2: #4a4a45;
-  --muted: #66665f;
+  --text-on-paper: #1c1c1c;
+  --text-on-paper-2: #4a4a45;
 
-  --hairline-dark: rgb(242 242 236 / 0.1);
-  --hairline-light: rgb(28 28 28 / 0.1);
+  /* Vidro */
+  --glass-tint: rgb(34 34 34 / 0.5);
+  --glass-tint-strong: rgb(22 22 22 / 0.7);
+  --glass-tint-light: rgb(255 255 255 / 0.1);
+  --glass-blur: 24px;
+  --glass-sat: 170%;
+  --glass-shadow:
+    0 1px 1px rgb(0 0 0 / 0.18),
+    0 16px 40px -12px rgb(0 0 0 / 0.55);
+  --hairline: rgb(255 255 255 / 0.1);
+  --hairline-strong: rgb(255 255 255 / 0.2);
 
   /* Tipografia */
   --font: var(--font-archivo), Arial, sans-serif;
@@ -52,22 +58,25 @@
   --s-20: 5rem;
   --s-24: 6rem;
   --s-32: 8rem;
-  --section-y: clamp(4.5rem, 3rem + 6vw, 8rem);
-  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --section-y: clamp(4rem, 2.5rem + 5vw, 7rem);
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
   --max: 76rem;
 
-  /* Raios */
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 16px;
-  --r-xl: 20px;
+  /* Raios: mais redondos e concêntricos (raio interno = externo − espaçamento) */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
 
   /* Movimento */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-fast: 160ms;
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --t-fast: 180ms;
   --t-enter: 480ms;
 
-  color-scheme: light;
+  color-scheme: dark;
+  --focus: var(--lime);
 }
 
 /* ------------------------------------------------------------
@@ -82,7 +91,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
+  background: var(--bg);
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
   }
@@ -95,9 +105,24 @@ body {
   line-height: 1.55;
   font-size-adjust: from-font;
   color: var(--text);
-  background: var(--paper);
+  /* Sem fundo aqui: o fundo fica no html e no body::before, por trás de tudo */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Fundo vivo: a foto da gôndola, bem desfocada e escurecida, parada atrás de tudo.
+   O vidro desliza por cima dela ao rolar. A imagem vem do layout (--ambient). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -6rem;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 45%, transparent, rgb(17 17 17 / 0.55)),
+    var(--ambient, none) center / cover no-repeat,
+    var(--bg);
+  filter: blur(56px) saturate(160%) brightness(0.6);
+  pointer-events: none;
 }
 
 img,
@@ -146,7 +171,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus, var(--ink));
+  outline: 2px solid var(--focus, var(--lime));
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -177,10 +202,103 @@ a {
   background: var(--lime);
   color: var(--ink);
   font-weight: 600;
-  border-radius: var(--r-md);
+  border-radius: var(--r-pill);
   translate: 0 -200%;
   &:focus-visible {
     translate: 0 0;
+  }
+}
+
+/* ------------------------------------------------------------
+   Vidro (Liquid Glass)
+   .glass         vidro padrão, para painéis e cartões
+   .glass-strong  mais escuro, para texto sobre fotos
+   .glass-light   vidro claro, quase transparente (botões secundários)
+   A borda brilhante é um anel de 1px mais claro em cima e
+   embaixo, como luz batendo na espessura do vidro.
+   ------------------------------------------------------------ */
+.glass,
+.glass-strong,
+.glass-light {
+  background: var(--glass-tint);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.1),
+    var(--glass-shadow);
+}
+.glass-strong {
+  background: var(--glass-tint-strong);
+}
+.glass-light {
+  background: var(--glass-tint-light);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.14);
+}
+:where(.glass, .glass-strong, .glass-light) {
+  position: relative;
+}
+:is(.glass, .glass-strong, .glass-light)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    165deg,
+    rgb(255 255 255 / 0.42),
+    rgb(255 255 255 / 0.08) 30%,
+    rgb(255 255 255 / 0.03) 60%,
+    rgb(255 255 255 / 0.2)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Navegador sem desfoque: vidro mais opaco, para o texto continuar legível */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass,
+  .glass-light {
+    background: rgb(34 34 34 / 0.9);
+  }
+  .glass-strong {
+    background: rgb(22 22 22 / 0.94);
+  }
+}
+
+/* Quem pediu menos transparência ou mais contraste recebe superfícies sólidas */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body::before {
+    display: none;
+  }
+  .glass,
+  .glass-strong,
+  .glass-light {
+    background: var(--solid-1);
+    backdrop-filter: none;
+  }
+  .glass-light {
+    background: var(--solid-2);
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --text-2: #e4e4dc;
+    --muted: #c4c4bc;
+    --hairline: rgb(255 255 255 / 0.35);
+  }
+  :is(.glass, .glass-strong, .glass-light)::after {
+    background: rgb(255 255 255 / 0.6);
+  }
+}
+@media (forced-colors: active) {
+  .glass,
+  .glass-strong,
+  .glass-light {
+    border: 1px solid CanvasText;
+  }
+  :is(.glass, .glass-strong, .glass-light)::after {
+    display: none;
   }
 }
 
@@ -196,40 +314,34 @@ a {
   padding-block: var(--section-y);
 }
 
-.dark {
-  background: var(--dark-1);
-  color: var(--on-dark);
-  --focus: var(--lime);
-  color-scheme: dark;
+/* Painel de vidro que envolve o conteúdo de uma seção */
+.panel {
+  padding: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
+  border-radius: var(--r-xl);
 }
 
-/* Etiqueta de corredor: o detalhe-assinatura da marca */
+/* Etiqueta de corredor: o detalhe-assinatura da marca, agora em cápsula de vidro */
 .aisle {
   display: inline-flex;
   align-items: center;
   gap: var(--s-3);
   margin-block-end: var(--s-6);
+  padding: var(--s-1) var(--s-4) var(--s-1) var(--s-1);
+  border-radius: var(--r-pill);
   font-size: var(--step--1);
   font-weight: 500;
   color: var(--text-2);
-  .dark & {
-    color: var(--on-dark-2);
-  }
 }
 .aisle-n {
   display: inline-grid;
   place-items: center;
   min-inline-size: 2.25rem;
   padding: 0.125rem var(--s-2);
-  border-radius: 4px;
-  background: var(--ink);
-  color: var(--lime);
+  border-radius: var(--r-pill);
+  background: var(--lime);
+  color: var(--ink);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  .dark & {
-    background: var(--lime);
-    color: var(--ink);
-  }
 }
 
 .section-title {
@@ -242,13 +354,10 @@ a {
   line-height: 1.5;
   color: var(--text-2);
   max-inline-size: 38rem;
-  .dark & {
-    color: var(--on-dark-2);
-  }
 }
 
 /* ------------------------------------------------------------
-   Botões
+   Botões em cápsula
    ------------------------------------------------------------ */
 .btn {
   display: inline-flex;
@@ -256,9 +365,9 @@ a {
   justify-content: center;
   gap: var(--s-2);
   min-block-size: 3rem;
-  padding: var(--s-3) var(--s-5);
-  border-radius: var(--r-md);
-  border: 1px solid transparent;
+  padding: var(--s-3) var(--s-6);
+  border-radius: var(--r-pill);
+  border: 0;
   font: inherit;
   font-weight: 560;
   line-height: 1.2;
@@ -266,11 +375,10 @@ a {
   cursor: pointer;
   transition:
     background-color var(--t-fast) var(--ease),
-    border-color var(--t-fast) var(--ease),
     color var(--t-fast) var(--ease),
-    scale var(--t-fast) var(--ease);
+    scale 260ms var(--ease-spring);
   &:active {
-    scale: 0.98;
+    scale: 0.96;
   }
   svg {
     inline-size: 1.125rem;
@@ -278,25 +386,27 @@ a {
     flex: none;
   }
 }
+/* Principal: vidro tingido de verde-limão, opaco para o texto ter contraste */
 .btn-primary {
   background: var(--lime);
   color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.6),
+    inset 0 -1px 0 0 rgb(0 0 0 / 0.12),
+    0 8px 24px -10px rgb(0 0 0 / 0.6);
   &:hover {
     background: var(--lime-press);
   }
 }
-.btn-ghost {
-  border-color: var(--hairline-light);
+.btn-glass {
   color: var(--text);
   &:hover {
-    background: var(--paper-2);
+    background: rgb(255 255 255 / 0.16);
   }
-  .dark & {
-    border-color: rgb(242 242 236 / 0.22);
-    color: var(--on-dark);
-    &:hover {
-      background: var(--dark-2);
-    }
+}
+@media (forced-colors: active) {
+  .btn {
+    border: 1px solid ButtonText;
   }
 }
 
@@ -315,10 +425,10 @@ a {
     }
     @keyframes unveil {
       from {
-        clip-path: inset(18% 0 0 0 round var(--r-lg));
+        clip-path: inset(18% 0 0 0 round var(--r-xl));
       }
       to {
-        clip-path: inset(0 0 0 0 round var(--r-lg));
+        clip-path: inset(0 0 0 0 round var(--r-xl));
       }
     }
     @keyframes settle {

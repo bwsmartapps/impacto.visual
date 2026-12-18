@@ -9,7 +9,7 @@ const sizes = '(min-width: 64rem) 36rem, 92vw';
 const widths = [480, 720, 960, 1200];
 ---
 
-<section class="hero dark" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero-inner wrap">
     <div class="hero-copy">
       <h1 id="hero-title">{hero.titulo}</h1>
@@ -19,11 +19,12 @@ const widths = [480, 720, 960, 1200];
           <Icon name="whatsapp" />
           {hero.botaoPrincipal}
         </a>
-        <a class="btn btn-ghost" href="#servicos">{hero.botaoSecundario}</a>
+        <a class="btn btn-glass glass-light" href="#servicos">{hero.botaoSecundario}</a>
       </div>
     </div>
 
     <figure class="compare">
+      <div class="compare-bezel glass">
       <div class="compare-frame" style="--pos: 50%">
         <Picture
           src={gondolaDepois}
@@ -47,11 +48,11 @@ const widths = [480, 720, 960, 1200];
           />
         </div>
         <div class="compare-line" aria-hidden="true">
-          <span class="compare-knob">
+          <span class="compare-knob glass-light">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"></path></svg>
           </span>
         </div>
-        <span class="compare-tag tag-before" aria-hidden="true">Antes</span>
+        <span class="compare-tag tag-before glass-strong" aria-hidden="true">Antes</span>
         <span class="compare-tag tag-after" aria-hidden="true">Depois</span>
         <label class="visually-hidden" for="compare-range">Comparar a gôndola antes e depois</label>
         <input
@@ -65,6 +66,7 @@ const widths = [480, 720, 960, 1200];
           aria-valuetext="Metade antes, metade depois"
         />
       </div>
+      </div>
       <figcaption>{hero.legendaComparacao}</figcaption>
     </figure>
   </div>
@@ -72,7 +74,8 @@ const widths = [480, 720, 960, 1200];
 
 <style>
   .hero {
-    padding-block: clamp(3rem, 2rem + 5vw, 6rem) clamp(4rem, 3rem + 5vw, 7rem);
+    /* 4.5rem: altura da barra flutuante, que fica por cima do topo */
+    padding-block: calc(4.5rem + clamp(2.5rem, 1.5rem + 5vw, 6rem)) clamp(3rem, 2rem + 5vw, 6rem);
     overflow: clip;
   }
 
@@ -83,7 +86,7 @@ const widths = [480, 720, 960, 1200];
     @media (min-width: 64rem) {
       grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
       gap: var(--s-16);
-      min-block-size: calc(100svh - 4rem - 2 * clamp(3rem, 2rem + 5vw, 6rem));
+      min-block-size: calc(100svh - 4.5rem - 2 * clamp(3rem, 2rem + 5vw, 6rem));
     }
   }
 
@@ -102,18 +105,21 @@ const widths = [480, 720, 960, 1200];
     margin-block-start: var(--s-8);
   }
 
-  /* Comparador antes/depois */
+  /* Comparador antes/depois, numa moldura de vidro espessa */
   .compare {
     display: grid;
-    gap: var(--s-3);
+    gap: var(--s-4);
+  }
+  .compare-bezel {
+    padding: var(--s-2);
+    border-radius: calc(var(--r-xl) + var(--s-2));
   }
   .compare-frame {
     position: relative;
     aspect-ratio: 5 / 4;
     border-radius: var(--r-xl);
     overflow: hidden;
-    background: var(--dark-2);
-    box-shadow: 0 0 0 1px var(--hairline-dark);
+    background: var(--solid-2);
     touch-action: pan-y;
     &:has(.compare-range:focus-visible) {
       outline: 2px solid var(--lime);
@@ -139,9 +145,11 @@ const widths = [480, 720, 960, 1200];
     inset-inline-start: var(--pos);
     inline-size: 2px;
     margin-inline-start: -1px;
-    background: var(--lime);
+    background: rgb(255 255 255 / 0.85);
+    box-shadow: 0 0 12px rgb(0 0 0 / 0.35);
     pointer-events: none;
   }
+  /* Puxador: uma lente de vidro que deixa ver a gôndola por trás */
   .compare-knob {
     position: absolute;
     inset-block-start: 50%;
@@ -149,24 +157,27 @@ const widths = [480, 720, 960, 1200];
     translate: -50% -50%;
     display: grid;
     place-items: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
     border-radius: 50%;
-    background: var(--lime);
-    color: var(--ink);
-    box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+    color: #fff;
+    --glass-blur: 6px;
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.5),
+      inset 0 0 0 2px var(--lime),
+      0 6px 20px rgb(0 0 0 / 0.4);
     svg {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
+      inline-size: 1.375rem;
+      block-size: 1.375rem;
+      filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
     }
   }
   .compare-tag {
     position: absolute;
     inset-block-start: var(--s-4);
     padding: var(--s-1) var(--s-3);
-    border-radius: var(--r-sm);
-    background: rgb(20 20 20 / 0.78);
-    color: var(--on-dark);
+    border-radius: var(--r-pill);
+    color: var(--text);
     font-size: var(--step--1);
     font-weight: 500;
     pointer-events: none;
@@ -178,6 +189,7 @@ const widths = [480, 720, 960, 1200];
     inset-inline-end: var(--s-4);
     background: var(--lime);
     color: var(--ink);
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.6);
   }
   .compare-range {
     position: absolute;
@@ -202,7 +214,8 @@ const widths = [480, 720, 960, 1200];
   }
   figcaption {
     font-size: var(--step--1);
-    color: var(--on-dark-muted);
+    color: var(--muted);
+    text-align: center;
   }
 
   /* Entrada única ao carregar a página */
@@ -211,6 +224,12 @@ const widths = [480, 720, 960, 1200];
       from {
         opacity: 0;
         translate: 0 10px;
+      }
+    }
+    @keyframes glass-in {
+      from {
+        opacity: 0;
+        scale: 0.96;
       }
     }
     .hero-copy > * {
@@ -223,7 +242,7 @@ const widths = [480, 720, 960, 1200];
       animation-delay: 120ms;
     }
     .compare {
-      animation: hero-in 600ms var(--ease) 160ms both;
+      animation: glass-in 700ms var(--ease-spring) 160ms both;
     }
   }
 </style>

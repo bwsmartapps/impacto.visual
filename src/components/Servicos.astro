@@ -7,11 +7,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <section id="servicos" class="section servicos" aria-labelledby="servicos-title">
   <div class="wrap grid">
     <div class="head reveal">
-      <p class="aisle"><span class="aisle-n">01</span> Serviços</p>
+      <p class="aisle glass-light"><span class="aisle-n">01</span> Serviços</p>
       <h2 id="servicos-title" class="section-title">{servicos.titulo}</h2>
     </div>
 
-    <ol class="list">
+    <ol class="list glass panel">
       {servicos.itens.map((s, i) => (
         <li class="item reveal">
           <span class="num" aria-hidden="true">{pad(i + 1)}</span>
@@ -29,19 +29,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: var(--s-10);
     @media (min-width: 64rem) {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-      gap: var(--s-20);
+      gap: var(--s-16);
       align-items: start;
     }
   }
   .head {
     @media (min-width: 64rem) {
       position: sticky;
-      inset-block-start: 6rem;
+      inset-block-start: 7rem;
     }
   }
 
   .list {
-    border-block-start: 1px solid var(--hairline-light);
+    padding-block: var(--s-2);
   }
   .item {
     display: grid;
@@ -49,7 +49,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     column-gap: var(--s-4);
     row-gap: var(--s-1);
     padding-block: var(--s-5);
-    border-block-end: 1px solid var(--hairline-light);
+    border-block-end: 1px solid var(--hairline);
+    &:last-child {
+      border-block-end: 0;
+    }
     @media (min-width: 40rem) {
       grid-template-columns: 3rem minmax(0, 15rem) minmax(0, 1fr);
       align-items: baseline;
@@ -59,7 +62,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .num {
     font-size: var(--step--1);
     font-weight: 500;
-    color: var(--lime-ink);
+    color: var(--lime);
     font-variant-numeric: tabular-nums;
   }
   h3 {

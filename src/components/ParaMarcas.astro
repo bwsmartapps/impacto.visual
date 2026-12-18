@@ -17,7 +17,7 @@ import fotoDono from '../assets/imagens/dono.jpg';
           loading="lazy"
         />
       </div>
-      <figcaption>
+      <figcaption class="glass-strong">
         {dono.nome && <span class="owner-name">{dono.nome}</span>}
         <span class="owner-role">{dono.cargo}</span>
       </figcaption>
@@ -25,11 +25,11 @@ import fotoDono from '../assets/imagens/dono.jpg';
 
     <div class="copy">
       <div class="reveal">
-        <p class="aisle"><span class="aisle-n">04</span> Para marcas</p>
+        <p class="aisle glass-light"><span class="aisle-n">04</span> Para marcas</p>
         <h2 id="marcas-title" class="section-title">{paraMarcas.titulo}</h2>
         <p class="lead">{paraMarcas.texto}</p>
       </div>
-      <dl class="points">
+      <dl class="points glass panel">
         {paraMarcas.pontos.map((p) => (
           <div class="point reveal">
             <dt>{p.nome}</dt>
@@ -42,9 +42,6 @@ import fotoDono from '../assets/imagens/dono.jpg';
 </section>
 
 <style>
-  .marcas {
-    background: var(--paper-2);
-  }
   .grid {
     display: grid;
     gap: var(--s-12);
@@ -55,35 +52,44 @@ import fotoDono from '../assets/imagens/dono.jpg';
     }
     @media (min-width: 64rem) {
       grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
-      gap: var(--s-20);
+      gap: var(--s-16);
     }
   }
 
   .owner {
+    position: relative;
     max-inline-size: 24rem;
   }
   .frame {
     aspect-ratio: 4 / 5;
-    border-radius: var(--r-lg);
+    border-radius: var(--r-xl);
     overflow: hidden;
-    background: var(--dark-2);
+    background: var(--solid-2);
+    box-shadow:
+      0 0 0 1px var(--hairline),
+      var(--glass-shadow);
     :global(img) {
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
     }
   }
+  /* Nome e cargo numa cápsula de vidro sobre a foto */
   figcaption {
+    position: absolute;
+    inset-inline: var(--s-3);
+    inset-block-end: var(--s-3);
     display: grid;
-    gap: var(--s-1);
-    margin-block-start: var(--s-3);
+    gap: 0;
+    padding: var(--s-3) var(--s-4);
+    border-radius: calc(var(--r-xl) - var(--s-3));
   }
   .owner-name {
     font-weight: 560;
   }
   .owner-role {
     font-size: var(--step--1);
-    color: var(--muted);
+    color: var(--text-2);
   }
 
   .lead {
@@ -91,20 +97,21 @@ import fotoDono from '../assets/imagens/dono.jpg';
   }
   .points {
     margin-block-start: var(--s-10);
+    padding-block: var(--s-2);
   }
   .point {
     display: grid;
     gap: var(--s-1);
     padding-block: var(--s-4);
-    border-block-start: 1px solid var(--hairline-light);
+    border-block-end: 1px solid var(--hairline);
+    &:last-child {
+      border-block-end: 0;
+    }
     @media (min-width: 40rem) {
       grid-template-columns: 11rem minmax(0, 1fr);
       gap: var(--s-6);
       align-items: baseline;
     }
-  }
-  .point:last-child {
-    border-block-end: 1px solid var(--hairline-light);
   }
   dt {
     font-size: var(--step-1);
