@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { contato } from '../../data/site';
+import { url } from '../../lib/url';
+---
+
+<Base
+  title="Impacto Visitas · App de registro de visitas da Impacto Visual"
+  description="Impacto Visitas é o app Android da Impacto Visual para registrar visitas de merchandising em supermercados, com fotos de antes e depois, checklist e relatório em PDF salvo no Google Drive do próprio usuário."
+>
+  <Header />
+  <main id="conteudo" class="section pagina-app">
+    <div class="wrap texto">
+      <p class="aisle glass-light"><span class="aisle-n">App</span> Android</p>
+      <h1 class="section-title">Impacto Visitas</h1>
+      <p class="lead">
+        O Impacto Visitas é o aplicativo da Impacto Visual para os promotores registrarem as visitas de
+        merchandising nos supermercados.
+      </p>
+
+      <div class="glass panel bloco">
+        <h2>O que o app faz</h2>
+        <ul>
+          <li>Registra cada visita com loja, marca, checklist de tarefas e fotos de antes e depois da gôndola.</li>
+          <li>Gera um relatório em PDF da visita, pronto para enviar ao cliente.</li>
+          <li>Salva os relatórios e os cadastros (lojas, marcas, checklists e logotipos) no Google Drive do próprio usuário, na pasta “Impacto Visitas - Relatórios”.</li>
+          <li>Funciona sem servidor próprio: os dados ficam no aparelho e no Drive de quem usa.</li>
+        </ul>
+      </div>
+
+      <div class="glass panel bloco">
+        <h2>Uso do Google Drive</h2>
+        <p>
+          O app pede acesso ao Google Drive somente para criar e atualizar os arquivos que ele mesmo gera
+          (permissão <code>drive.file</code>). Ele não lê nem altera outros arquivos do seu Drive. Veja os
+          detalhes na política de privacidade.
+        </p>
+      </div>
+
+      <p class="acoes">
+        <a class="btn btn-primary" href={url('visitas/privacidade/')}>Política de privacidade</a>
+        <a class="btn btn-glass" href={`mailto:${contato.email}`}>Fale conosco</a>
+      </p>
+      <p class="nota">Contato: <a href={`mailto:${contato.email}`}>{contato.email}</a></p>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .pagina-app { padding-block-start: calc(4.5rem + var(--section-y)); }
+  .texto { max-inline-size: 48rem; }
+  .lead { margin-block: 1.5rem 2rem; }
+  .bloco { padding: 1.5rem 1.75rem; border-radius: var(--r-lg); margin-block-end: 1.25rem; }
+  .bloco h2 { font-size: 1.25rem; margin-block-end: 0.75rem; }
+  .bloco ul { padding-inline-start: 1.25rem; display: grid; gap: 0.5rem; }
+  .bloco li { list-style: disc; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 2rem 1rem; }
+  .nota, .nota a { color: var(--muted); }
+  .nota a { text-decoration: underline; }
+  code { font-size: 0.9em; }
+</style>

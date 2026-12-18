@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { contato } from '../../data/site';
+import { url } from '../../lib/url';
+
+const atualizada = '18 de dezembro de 2026';
+const pasta = 'Impacto Visitas - Relatórios';
+---
+
+<Base
+  title="Política de privacidade · Impacto Visitas"
+  description="Política de privacidade do app Impacto Visitas (com.impactovisual.visitas), da Impacto Visual: quais dados o app usa, como usa o Google Drive e como revogar o acesso."
+>
+  <Header />
+  <main id="conteudo" class="section pagina-app">
+    <article class="wrap texto">
+      <p class="aisle glass-light"><span class="aisle-n">App</span> Impacto Visitas</p>
+      <h1 class="section-title">Política de privacidade</h1>
+      <p class="lead">Última atualização: {atualizada}</p>
+
+      <p>
+        Esta política explica como o aplicativo Android <strong>Impacto Visitas</strong> (pacote
+        <code>com.impactovisual.visitas</code>), da <strong>Impacto Visual</strong>, trata os dados de quem o usa.
+        Em resumo: o app não tem servidor próprio, não vende nem compartilha dados com terceiros e só guarda
+        informações no seu aparelho e no seu próprio Google Drive.
+      </p>
+
+      <h2>1. Dados que o app usa</h2>
+      <ul>
+        <li><strong>Cadastros:</strong> lojas, marcas, checklists e logotipos que você cadastra no app.</li>
+        <li><strong>Registros de visita:</strong> data, loja, marca, itens do checklist e observações que você preencher.</li>
+        <li><strong>Fotos:</strong> fotos de antes e depois tiradas com a câmera ou escolhidas na galeria durante a visita.</li>
+        <li><strong>Conta Google:</strong> quando você conecta o Google Drive, o Google informa ao app um token de acesso para salvar arquivos no seu Drive. O app não recebe nem guarda a sua senha.</li>
+      </ul>
+      <p>O app não coleta localização, contatos, identificadores de publicidade nem dados de uso para análise.</p>
+
+      <h2>2. Onde os dados ficam</h2>
+      <ul>
+        <li>Os cadastros e registros de visita ficam salvos <strong>somente no seu aparelho</strong>, em um banco de dados local (SQLite) do app.</li>
+        <li>As fotos são usadas para montar o relatório e <strong>apagadas do armazenamento do app depois que o relatório é gerado</strong>.</li>
+        <li>Os relatórios em PDF e uma cópia dos cadastros (lojas, marcas, checklists e logotipos) são enviados ao <strong>seu próprio Google Drive</strong>, na pasta “{pasta}”.</li>
+        <li>A Impacto Visual não tem servidor que receba esses dados e não tem acesso ao seu Drive.</li>
+      </ul>
+
+      <h2>3. Uso do Google Drive</h2>
+      <p>
+        O app usa o login do Google (OAuth) e pede somente a permissão
+        <code>https://www.googleapis.com/auth/drive.file</code>. Com ela, o app só consegue ver e alterar os
+        arquivos e pastas que ele mesmo criou no seu Drive. Ele não lê, não lista e não altera os seus outros
+        arquivos.
+      </p>
+      <p>
+        Os dados recebidos das APIs do Google são usados apenas para salvar e atualizar os relatórios e
+        cadastros do app no seu Drive. O uso dessas informações segue a
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Política de dados do usuário dos serviços de API do Google</a>,
+        incluindo os requisitos de uso limitado. Esses dados não são transferidos a terceiros, não são usados
+        para publicidade e não são usados para treinar modelos de inteligência artificial.
+      </p>
+
+      <h2>4. Câmera e galeria</h2>
+      <p>
+        O app abre a câmera ou a galeria do aparelho somente quando você toca para adicionar uma foto à visita.
+        As fotos não são enviadas a nenhum lugar além do relatório em PDF salvo no seu Drive ou compartilhado
+        por você.
+      </p>
+
+      <h2>5. Compartilhamento</h2>
+      <p>
+        A Impacto Visual não vende, não aluga e não compartilha os seus dados com terceiros. Um relatório só sai
+        do aparelho quando você o salva no Drive ou escolhe compartilhá-lo (por exemplo, pelo WhatsApp ou
+        e-mail), e nesse caso ele vai para quem você escolher.
+      </p>
+
+      <h2>6. Como revogar o acesso e apagar dados</h2>
+      <ul>
+        <li>
+          <strong>Revogar o acesso ao Google Drive:</strong> acesse
+          <a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a>
+          (Conta do Google → Segurança → Apps e serviços de terceiros), escolha “Impacto Visitas” e toque em
+          “Excluir todas as conexões”. Depois disso o app não consegue mais acessar o seu Drive.
+        </li>
+        <li><strong>Apagar os arquivos no Drive:</strong> apague a pasta “{pasta}” no seu Google Drive.</li>
+        <li><strong>Apagar os dados do aparelho:</strong> desinstale o app ou limpe os dados dele em Configurações → Apps → Impacto Visitas → Armazenamento → Limpar dados.</li>
+      </ul>
+
+      <h2>7. Segurança</h2>
+      <p>
+        A comunicação com o Google Drive é feita por conexão criptografada (HTTPS). Os dados locais ficam na
+        área privada do app no aparelho, que outros apps não acessam.
+      </p>
+
+      <h2>8. Crianças</h2>
+      <p>O app é uma ferramenta de trabalho para profissionais de merchandising e não é destinado a menores de 13 anos.</p>
+
+      <h2>9. Seus direitos</h2>
+      <p>
+        Você pode pedir informações, correção ou exclusão de dados a qualquer momento, nos termos da Lei Geral de
+        Proteção de Dados (LGPD, Lei nº 13.709/2018). Como os dados ficam no seu aparelho e no seu Drive, você
+        mesmo pode apagá-los pelos passos acima.
+      </p>
+
+      <h2>10. Mudanças nesta política</h2>
+      <p>Se esta política mudar, a nova versão será publicada nesta página com a data de atualização.</p>
+
+      <h2>11. Contato</h2>
+      <p>
+        Dúvidas sobre privacidade: <a href={`mailto:${contato.email}`}>{contato.email}</a>.
+      </p>
+
+      <p class="acoes"><a class="btn btn-glass" href={url('visitas/')}>Sobre o app Impacto Visitas</a></p>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .pagina-app { padding-block-start: calc(4.5rem + var(--section-y)); }
+  .texto { max-inline-size: 48rem; line-height: 1.6; }
+  .lead { margin-block: 1rem 2rem; color: var(--muted); }
+  h2 { font-size: 1.3rem; margin-block: 2.25rem 0.75rem; }
+  p { margin-block-end: 0.9rem; }
+  ul { padding-inline-start: 1.25rem; display: grid; gap: 0.6rem; margin-block-end: 0.9rem; }
+  li { list-style: disc; }
+  a:not(.btn) { color: var(--lime); text-decoration: underline; }
+  code { font-size: 0.88em; overflow-wrap: anywhere; }
+  .acoes { margin-block-start: 2.5rem; }
+</style>
